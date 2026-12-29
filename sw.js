@@ -1,13 +1,31 @@
-const files=["assets/index-BZZum_ay.css","assets/index-C3GNuFky.js","banana.svg","breakfast.svg","chicken.svg","dinner.svg","icon-180.png","icon-192.png","icon-512.png","index.html","logo.svg","manifest.webmanifest"], buildId="6adbf276fa9db9";
+const files=["assets/index-Bh7FI6Aa.js","assets/index-Dk7wxftR.css","banana.svg","breakfast.svg","chicken.svg","dinner.svg","icon-180.png","icon-192.png","icon-512.png","index.html","logo.svg","manifest.webmanifest"], buildId="c17f85671deee1";
 // Precache only the public build inventory. Never cache user exports or other requests.
 const prefix = 'nomi:' + self.registration.scope + ':'
 const name = prefix + buildId
 const urls = files.map((f) => new URL(f, self.registration.scope).href)
+const version = '1.2.0'
+self.addEventListener('message', (event) => {
+  if (!event.source?.url?.startsWith(self.registration.scope)) return
+  if (event.data?.type === 'NOMI_RELEASE') {
+    event.ports[0]?.postMessage({ version, buildId, entry: urls.find((url) => url.endsWith('.js')) })
+  }
+  // A first installation still activates normally. Only an explicit update request
+  // can take over an open app, and it must name this exact, fully cached build.
+  if (event.data?.type === 'NOMI_ACTIVATE' && event.data.buildId === buildId) {
+    event.waitUntil(self.skipWaiting())
+  }
+})
 self.addEventListener('install', (event) =>
   event.waitUntil(
     (async () => {
       const cache = await caches.open(name)
       await cache.addAll(urls.map((url) => new Request(url, { cache: 'reload' })))
+      // A CDN may briefly serve an old entry page next to a new worker.
+      const html = await (await cache.match(new URL('index.html', self.registration.scope).href)).text()
+      if (!files.filter((f) => f.startsWith('assets/')).every((f) => html.includes('"./' + f + '"'))) {
+        await caches.delete(name)
+        throw Error('Inconsistent release')
+      }
     })(),
   ),
 )
