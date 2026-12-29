@@ -1,4 +1,4 @@
-const files=["assets/index-BKtCqsG2.js","assets/index-KcCU15Ki.css","banana.svg","breakfast.svg","chicken.svg","dinner.svg","icon-180.png","icon-192.png","icon-512.png","index.html","logo.svg","manifest.webmanifest"], buildId="1f0dcdab529768";
+const files=["assets/index-BZZum_ay.css","assets/index-C3GNuFky.js","banana.svg","breakfast.svg","chicken.svg","dinner.svg","icon-180.png","icon-192.png","icon-512.png","index.html","logo.svg","manifest.webmanifest"], buildId="6adbf276fa9db9";
 // Precache only the public build inventory. Never cache user exports or other requests.
 const prefix = 'nomi:' + self.registration.scope + ':'
 const name = prefix + buildId
