@@ -1,9 +1,9 @@
-const files=["assets/index-DdyZPEDP.js","assets/index-Dpq62S_-.css","banana.svg","breakfast.svg","chicken.svg","dinner.svg","icon-180.png","icon-192.png","icon-512.png","index.html","logo.svg","manifest.webmanifest","recognition/NOTICE.txt","recognition/chi_sim.traineddata.gz","recognition/core.js","recognition/eng.traineddata.gz","recognition/worker.js"], buildId="a57b7ecb51a374";
+const files=["assets/index-DfJcKBi4.js","assets/index-Dpq62S_-.css","banana.svg","breakfast.svg","chicken.svg","dinner.svg","icon-180.png","icon-192.png","icon-512.png","index.html","logo.svg","manifest.webmanifest","recognition/NOTICE.txt","recognition/chi_sim.traineddata.gz","recognition/core.js","recognition/eng.traineddata.gz","recognition/worker.js"], buildId="6c87c3a2215552";
 // Precache only the public build inventory. Never cache user exports or other requests.
 const prefix = 'nomi:' + self.registration.scope + ':'
 const name = prefix + buildId
 const urls = files.map((f) => new URL(f, self.registration.scope).href)
-const version = '1.3.0'
+const version = '1.3.1'
 self.addEventListener('message', (event) => {
   if (!event.source?.url?.startsWith(self.registration.scope)) return
   if (event.data?.type === 'NOMI_RELEASE') {
