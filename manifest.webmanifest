@@ -1,0 +1,24 @@
+{
+  "name": "Nomi 糯米",
+  "short_name": "Nomi",
+  "lang": "zh-Hans",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#fbfaf5",
+  "background_color": "#fbfaf5",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}
