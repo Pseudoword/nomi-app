@@ -1,9 +1,9 @@
-const files=["assets/cnf-foods-DONVY1uY.js","assets/cnf-nutrients-DCELcBK2.js","assets/index-sDuAk3Nk.css","assets/index-x9o6cspy.js","banana.svg","breakfast.svg","chicken.svg","dinner.svg","icon-180.png","icon-192.png","icon-512.png","index.html","logo.svg","manifest.webmanifest","recognition/NOTICE.txt","recognition/chi_sim.traineddata.gz","recognition/core.js","recognition/eng.traineddata.gz","recognition/worker.js"], buildId="8333418c9dbf5e";
+const files=["assets/cnf-foods-DONVY1uY.js","assets/cnf-nutrients-DCELcBK2.js","assets/index-CWZO6pSM.css","assets/index-CboTBeUx.js","banana.svg","breakfast.svg","chicken.svg","dinner.svg","icon-180.png","icon-192.png","icon-512.png","index.html","logo.svg","manifest.webmanifest","recognition/NOTICE.txt","recognition/chi_sim.traineddata.gz","recognition/core.js","recognition/eng.traineddata.gz","recognition/worker.js"], buildId="2a1eb3b0805d5a";
 // Precache only the public build inventory. Never cache user exports or other requests.
 const prefix = 'nomi:' + self.registration.scope + ':'
 const name = prefix + buildId
 const urls = files.map((f) => new URL(f, self.registration.scope).href)
-const version = '1.5.0'
+const version = '2.0.0'
 self.addEventListener('message', (event) => {
   if (!event.source?.url?.startsWith(self.registration.scope)) return
   if (event.data?.type === 'NOMI_RELEASE') {
